@@ -8,7 +8,7 @@ import {
   StandbyItem,
 } from '../types';
 
-export const DATA_VERSION = 20;
+export const DATA_VERSION = 23;
 
 export const CATEGORIES: Record<CategoryKey, CategoryInfo> = {
   playa: {
@@ -204,6 +204,26 @@ export const DEFAULT_EVENTS: CalendarEvent[] = [
     cat: 'montaña',
   },
   {
+    id: 105,
+    day: 10,
+    month: 12,
+    title: 'El Cascanueces — Teatro Teresa Carreño 🩰',
+    desc: 'Ballet del Teatro Teresa Carreño (BTTC) y Orquesta Sinfónica Venezuela (OSV) · Edición 30 Aniversario (1996–2026)',
+    cat: 'entretenimiento',
+    fixed: true,
+    ticketInfo: {
+      venue: 'Teatro Teresa Carreño',
+      edition: '30 Aniversario (1996–2026)',
+      doorsTime: '02:00 PM',
+      showTime: '03:00 PM',
+      orderNumber: '330961',
+      holder: 'Angelo Delgado',
+      zone: 'Zona 22',
+      row: 'Fila E',
+      seats: 'Sillas 2, 3, 4 y 5 (4 entradas)',
+    },
+  },
+  {
     id: 13,
     day: 11,
     month: 12,
@@ -257,8 +277,14 @@ export const DEFAULT_EVENTS: CalendarEvent[] = [
     day: 17,
     month: 12,
     title: 'Cine 🎬 — Avengers: Doomsday',
-    desc: '¡Estreno de Avengers Doomsday en el cine!',
+    desc: 'Cines Unidos · Centro Comercial Líder — ¡Estreno de Avengers: Doomsday!',
     cat: 'entretenimiento',
+    fixed: true,
+    ticketInfo: {
+      venue: 'Cines Unidos Líder',
+      showTime: '11:30 A.M.',
+      zone: 'Sala 8',
+    },
   },
   {
     id: 10,
@@ -455,9 +481,9 @@ export const STANDBY: StandbyItem[] = [
     desc: 'Experiencia de mangos en todas sus presentaciones — por agendar',
   },
   {
-    id: 105,
-    title: '🩰 El Cascanueces — Teresa Carreño 🔍',
-    desc: 'Obra en el Teatro Teresa Carreño — por agendar cuando salgan las fechas de las funciones',
+    id: 106,
+    title: '🪪 Cita en el SAIME — Renovación de Cédula 🔍',
+    desc: 'Actualización de cédula de identidad de Mamá — se solicitará la cita una vez que entre al país (llegada 4 Dic)',
   },
 ];
 
@@ -636,9 +662,11 @@ export const MAP_PLACES: MapPlace[] = [
     lat: 10.4989,
     lon: -66.8978,
     status: 'identified',
-    review: true,
-    summary: 'Teatro Teresa Carreño, Paseo Colón. Falta la fecha de las funciones.',
-    activities: ['Por agendar · cuando salgan las fechas de las funciones'],
+    summary:
+      'Teatro Teresa Carreño, Paseo Colón. Edición 30 Aniversario (1996–2026) con el Ballet del Teatro Teresa Carreño (BTTC) y la Orquesta Sinfónica Venezuela (OSV). Orden #330961 · Zona 22 · Fila E · Sillas 2, 3, 4 y 5 (4 entradas).',
+    activities: [
+      '10 de diciembre · Puertas 02:00 PM · Show 03:00 PM · Zona 22, Fila E, Sillas 2–5',
+    ],
   },
   {
     id: 'sambil',
@@ -903,14 +931,19 @@ export const MAP_PLACES: MapPlace[] = [
   },
   {
     id: 'cine',
-    name: 'Cine (otra actividad)',
-    short: 'Cine',
+    name: 'Cines Unidos · Líder',
+    short: 'Cines Unidos Líder',
     cat: 'fun',
-    zone: 'Pendientes de sede',
+    zone: 'Este',
     icon: '🎬',
-    status: 'pending',
-    summary: 'Cine sin sede definida; distinto de Cinepic hasta confirmar.',
-    activities: ['17 de diciembre · Avengers: Doomsday (estreno)'],
+    lat: 10.4875,
+    lon: -66.824,
+    status: 'identified',
+    summary:
+      'Centro Comercial Líder, La California Norte (Av. Francisco de Miranda). Función de Avengers: Doomsday en Sala 8.',
+    activities: [
+      '17 de diciembre · Avengers: Doomsday · 11:30 A.M. · Sala 8',
+    ],
   },
   {
     id: 'voleibol',
@@ -950,6 +983,21 @@ export const MAP_PLACES: MapPlace[] = [
     summary:
       'Restaurante de poke bowls hawaianos en Las Mercedes (calle Madrid). Bowls frescos, salmón, atún y opciones saludables.',
     activities: ['8 de diciembre · Comer en Poke Pok'],
+  },
+  {
+    id: 'saime',
+    name: 'SAIME (Cita de Cédula)',
+    short: 'SAIME',
+    cat: 'family',
+    zone: 'Pendientes de sede',
+    icon: '🪪',
+    status: 'pending',
+    review: true,
+    summary:
+      'Oficina del SAIME por elegir al solicitar la cita. Pendiente porque Mamá debe ingresar primero al país para poder pedirla.',
+    activities: [
+      'Por agendar · Actualización de cédula de identidad (después del 4 de diciembre)',
+    ],
   },
 ];
 

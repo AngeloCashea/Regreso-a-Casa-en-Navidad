@@ -19,20 +19,35 @@ import { AudioPlayer } from './components/AudioPlayer';
 
 export default function App() {
   const [events, setEvents] = useState<CalendarEvent[]>(() => {
+    const mergeDefaults = (parsed: CalendarEvent[]): CalendarEvent[] => {
+      const defaultById: Record<number, CalendarEvent> = {};
+      DEFAULT_EVENTS.forEach((e) => {
+        defaultById[e.id] = e;
+      });
+      const updatedExisting = parsed.map((ev) => {
+        const def = defaultById[ev.id];
+        if (def && def.ticketInfo) {
+          return def;
+        }
+        return ev;
+      });
+      const existingIds = new Set(updatedExisting.map((e) => e.id));
+      const missing = DEFAULT_EVENTS.filter((e) => !existingIds.has(e.id));
+      return missing.length > 0 ? [...updatedExisting, ...missing] : updatedExisting;
+    };
+
     try {
       const savedVersion = parseInt(
         localStorage.getItem('xmas-version') || '0',
         10
       );
+      const saved = localStorage.getItem('xmas-events');
       if (savedVersion < DATA_VERSION) {
         localStorage.setItem('xmas-version', DATA_VERSION.toString());
-        const saved = localStorage.getItem('xmas-events');
         if (saved) {
           try {
             const parsed = JSON.parse(saved) as CalendarEvent[];
-            const existingIds = new Set(parsed.map((e) => e.id));
-            const missing = DEFAULT_EVENTS.filter((e) => !existingIds.has(e.id));
-            const updated = missing.length > 0 ? [...parsed, ...missing] : parsed;
+            const updated = mergeDefaults(parsed);
             localStorage.setItem('xmas-events', JSON.stringify(updated));
             return updated;
           } catch {
@@ -42,18 +57,12 @@ export default function App() {
         localStorage.setItem('xmas-events', JSON.stringify(DEFAULT_EVENTS));
         return JSON.parse(JSON.stringify(DEFAULT_EVENTS));
       }
-      const saved = localStorage.getItem('xmas-events');
       if (saved) {
         try {
           const parsed = JSON.parse(saved) as CalendarEvent[];
-          const existingIds = new Set(parsed.map((e) => e.id));
-          const missing = DEFAULT_EVENTS.filter((e) => !existingIds.has(e.id));
-          if (missing.length > 0) {
-            const updated = [...parsed, ...missing];
-            localStorage.setItem('xmas-events', JSON.stringify(updated));
-            return updated;
-          }
-          return parsed;
+          const updated = mergeDefaults(parsed);
+          localStorage.setItem('xmas-events', JSON.stringify(updated));
+          return updated;
         } catch {
           return DEFAULT_EVENTS;
         }

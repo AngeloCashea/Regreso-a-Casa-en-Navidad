@@ -1,5 +1,5 @@
 import React from 'react';
-import { Calendar, Check } from 'lucide-react';
+import { Calendar, Check, Clock, Ticket } from 'lucide-react';
 import { CATEGORIES, DAYS_OF_WEEK, DEC_START_DOW } from '../data/calendarData';
 import { CalendarEvent } from '../types';
 
@@ -135,6 +135,65 @@ export const ListView: React.FC<ListViewProps> = ({
                         <p className="text-xs text-stone-500 mt-0.5 leading-relaxed">
                           {e.desc}
                         </p>
+
+                        {e.ticketInfo && (
+                          <div className="mt-2 rounded-lg border border-purple-200/80 bg-purple-50/50 px-2.5 py-2 text-[11px] text-stone-700 space-y-0.5">
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-semibold text-purple-950 tabular-nums">
+                              {e.ticketInfo.doorsTime && (
+                                <span className="inline-flex items-center gap-1">
+                                  <Clock className="w-3 h-3 text-purple-700" />
+                                  Puertas {e.ticketInfo.doorsTime}
+                                </span>
+                              )}
+                              {e.ticketInfo.doorsTime && e.ticketInfo.showTime && (
+                                <span aria-hidden="true" className="text-purple-300">·</span>
+                              )}
+                              {e.ticketInfo.showTime && (
+                                <span className="inline-flex items-center gap-1">
+                                  {!e.ticketInfo.doorsTime && (
+                                    <Clock className="w-3 h-3 text-purple-700" />
+                                  )}
+                                  {e.ticketInfo.doorsTime ? 'Show' : 'Función'}{' '}
+                                  {e.ticketInfo.showTime}
+                                </span>
+                              )}
+                              {e.ticketInfo.venue && (
+                                <>
+                                  <span aria-hidden="true" className="text-purple-300">·</span>
+                                  <span className="text-purple-900">{e.ticketInfo.venue}</span>
+                                </>
+                              )}
+                              {e.ticketInfo.orderNumber && (
+                                <>
+                                  <span aria-hidden="true" className="text-purple-300">·</span>
+                                  <span className="text-stone-600 font-medium">
+                                    Orden #{e.ticketInfo.orderNumber}
+                                  </span>
+                                </>
+                              )}
+                            </div>
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 tabular-nums">
+                              {e.ticketInfo.zone && (
+                                <span className="inline-flex items-center gap-1 font-bold text-purple-900">
+                                  <Ticket className="w-3 h-3 text-purple-700" />
+                                  {e.ticketInfo.zone}
+                                </span>
+                              )}
+                              {e.ticketInfo.row && (
+                                <>
+                                  <span aria-hidden="true" className="text-stone-300">·</span>
+                                  <span className="font-semibold">{e.ticketInfo.row}</span>
+                                </>
+                              )}
+                              {e.ticketInfo.seats && (
+                                <>
+                                  <span aria-hidden="true" className="text-stone-300">·</span>
+                                  <span>{e.ticketInfo.seats}</span>
+                                </>
+                              )}
+                            </div>
+                          </div>
+                        )}
                       </div>
 
                       {!e.fixed && (

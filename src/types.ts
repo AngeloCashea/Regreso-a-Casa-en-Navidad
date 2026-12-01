@@ -18,6 +18,18 @@ export interface CategoryInfo {
   textColor: string;
 }
 
+export interface TicketInfo {
+  orderNumber?: string;
+  holder?: string;
+  doorsTime?: string;
+  showTime?: string;
+  zone?: string;
+  row?: string;
+  seats?: string;
+  venue?: string;
+  edition?: string;
+}
+
 export interface CalendarEvent {
   id: number;
   day: number;
@@ -26,6 +38,7 @@ export interface CalendarEvent {
   desc: string;
   cat: CategoryKey;
   fixed?: boolean;
+  ticketInfo?: TicketInfo;
 }
 
 export interface StandbyItem {
