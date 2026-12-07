@@ -138,60 +138,92 @@ export const ListView: React.FC<ListViewProps> = ({
 
                         {e.ticketInfo && (
                           <div className="mt-2 rounded-lg border border-purple-200/80 bg-purple-50/50 px-2.5 py-2 text-[11px] text-stone-700 space-y-0.5">
-                            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-semibold text-purple-950 tabular-nums">
-                              {e.ticketInfo.doorsTime && (
-                                <span className="inline-flex items-center gap-1">
-                                  <Clock className="w-3 h-3 text-purple-700" />
-                                  Puertas {e.ticketInfo.doorsTime}
-                                </span>
-                              )}
-                              {e.ticketInfo.doorsTime && e.ticketInfo.showTime && (
-                                <span aria-hidden="true" className="text-purple-300">·</span>
-                              )}
-                              {e.ticketInfo.showTime && (
-                                <span className="inline-flex items-center gap-1">
-                                  {!e.ticketInfo.doorsTime && (
+                            {(e.ticketInfo.doorsTime ||
+                              e.ticketInfo.showTime ||
+                              e.ticketInfo.statusLabel ||
+                              e.ticketInfo.venue ||
+                              e.ticketInfo.orderNumber) && (
+                              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-semibold text-purple-950 tabular-nums">
+                                {e.ticketInfo.doorsTime && (
+                                  <span className="inline-flex items-center gap-1">
                                     <Clock className="w-3 h-3 text-purple-700" />
-                                  )}
-                                  {e.ticketInfo.doorsTime ? 'Show' : 'Función'}{' '}
-                                  {e.ticketInfo.showTime}
-                                </span>
-                              )}
-                              {e.ticketInfo.venue && (
-                                <>
-                                  <span aria-hidden="true" className="text-purple-300">·</span>
-                                  <span className="text-purple-900">{e.ticketInfo.venue}</span>
-                                </>
-                              )}
-                              {e.ticketInfo.orderNumber && (
-                                <>
-                                  <span aria-hidden="true" className="text-purple-300">·</span>
-                                  <span className="text-stone-600 font-medium">
-                                    Orden #{e.ticketInfo.orderNumber}
+                                    Puertas {e.ticketInfo.doorsTime}
                                   </span>
-                                </>
-                              )}
-                            </div>
-                            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 tabular-nums">
-                              {e.ticketInfo.zone && (
-                                <span className="inline-flex items-center gap-1 font-bold text-purple-900">
-                                  <Ticket className="w-3 h-3 text-purple-700" />
-                                  {e.ticketInfo.zone}
-                                </span>
-                              )}
-                              {e.ticketInfo.row && (
-                                <>
+                                )}
+                                {e.ticketInfo.doorsTime && e.ticketInfo.showTime && (
+                                  <span aria-hidden="true" className="text-purple-300">·</span>
+                                )}
+                                {e.ticketInfo.showTime && (
+                                  <span className="inline-flex items-center gap-1">
+                                    {!e.ticketInfo.doorsTime && (
+                                      <Clock className="w-3 h-3 text-purple-700" />
+                                    )}
+                                    {e.ticketInfo.doorsTime ? 'Show' : 'Función'}{' '}
+                                    {e.ticketInfo.showTime}
+                                  </span>
+                                )}
+                                {e.ticketInfo.statusLabel && (
+                                  <span className="text-emerald-800 font-bold">
+                                    {e.ticketInfo.statusLabel}
+                                  </span>
+                                )}
+                                {e.ticketInfo.venue && (
+                                  <>
+                                    {(e.ticketInfo.doorsTime ||
+                                      e.ticketInfo.showTime ||
+                                      e.ticketInfo.statusLabel) && (
+                                      <span aria-hidden="true" className="text-purple-300">·</span>
+                                    )}
+                                    <span className="text-purple-900">{e.ticketInfo.venue}</span>
+                                  </>
+                                )}
+                                {e.ticketInfo.orderNumber && (
+                                  <>
+                                    <span aria-hidden="true" className="text-purple-300">·</span>
+                                    <span className="text-stone-600 font-medium">
+                                      Orden #{e.ticketInfo.orderNumber}
+                                    </span>
+                                  </>
+                                )}
+                              </div>
+                            )}
+                            {(e.ticketInfo.zone || e.ticketInfo.row || e.ticketInfo.seats) && (
+                              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 tabular-nums">
+                                {e.ticketInfo.zone && (
+                                  <span className="inline-flex items-center gap-1 font-bold text-purple-900">
+                                    <Ticket className="w-3 h-3 text-purple-700" />
+                                    {e.ticketInfo.zone}
+                                  </span>
+                                )}
+                                {e.ticketInfo.row && (
+                                  <>
+                                    <span aria-hidden="true" className="text-stone-300">·</span>
+                                    <span className="font-semibold">{e.ticketInfo.row}</span>
+                                  </>
+                                )}
+                                {e.ticketInfo.seats && (
+                                  <>
+                                    <span aria-hidden="true" className="text-stone-300">·</span>
+                                    <span>{e.ticketInfo.seats}</span>
+                                  </>
+                                )}
+                              </div>
+                            )}
+                            {(e.ticketInfo.serial || e.ticketInfo.requestDate) && (
+                              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-stone-600 tabular-nums">
+                                {e.ticketInfo.serial && (
+                                  <span className="font-mono text-[10px] text-stone-700">
+                                    Serial: {e.ticketInfo.serial}
+                                  </span>
+                                )}
+                                {e.ticketInfo.serial && e.ticketInfo.requestDate && (
                                   <span aria-hidden="true" className="text-stone-300">·</span>
-                                  <span className="font-semibold">{e.ticketInfo.row}</span>
-                                </>
-                              )}
-                              {e.ticketInfo.seats && (
-                                <>
-                                  <span aria-hidden="true" className="text-stone-300">·</span>
-                                  <span>{e.ticketInfo.seats}</span>
-                                </>
-                              )}
-                            </div>
+                                )}
+                                {e.ticketInfo.requestDate && (
+                                  <span>Trámite: {e.ticketInfo.requestDate}</span>
+                                )}
+                              </div>
+                            )}
                           </div>
                         )}
                       </div>

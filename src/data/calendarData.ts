@@ -8,7 +8,7 @@ import {
   StandbyItem,
 } from '../types';
 
-export const DATA_VERSION = 23;
+export const DATA_VERSION = 25;
 
 export const CATEGORIES: Record<CategoryKey, CategoryInfo> = {
   playa: {
@@ -171,7 +171,7 @@ export const DEFAULT_EVENTS: CalendarEvent[] = [
   },
   {
     id: 9,
-    day: 8,
+    day: 11,
     month: 12,
     title: 'Embalse La Mariposa 🛶',
     desc: 'Kayak en el embalse — naturaleza y aventura sobre el agua',
@@ -184,6 +184,21 @@ export const DEFAULT_EVENTS: CalendarEvent[] = [
     title: 'Poke Pok 🥗',
     desc: 'Comer en Poke Pok — poke bowls frescos, ricos y personalizables',
     cat: 'gastronomia',
+  },
+  {
+    id: 106,
+    day: 8,
+    month: 12,
+    title: 'Cita SAIME — Renovación de Cédula 🪪',
+    desc: 'Actualización de cédula de identidad de Mamá en oficina IPSFA OF204',
+    cat: 'ciudad',
+    fixed: true,
+    ticketInfo: {
+      venue: 'Oficina IPSFA OF204',
+      statusLabel: 'Orden Agendada',
+      serial: 'RCDDDEEFBF1796661290940',
+      requestDate: '30/11/2026',
+    },
   },
   {
     id: 18,
@@ -224,8 +239,16 @@ export const DEFAULT_EVENTS: CalendarEvent[] = [
     },
   },
   {
+    id: 17,
+    day: 12,
+    month: 12,
+    title: 'Día de descanso 🛋️',
+    desc: 'Descansar después del kayak y preparar maletas para Morrocoy — día tranquilo',
+    cat: 'ciudad',
+  },
+  {
     id: 13,
-    day: 11,
+    day: 13,
     month: 12,
     title: 'Morrocoy 🏝️ (Día 1)',
     desc: 'Viaje a Morrocoy — instalarse y primer atardecer en los cayos',
@@ -233,7 +256,7 @@ export const DEFAULT_EVENTS: CalendarEvent[] = [
   },
   {
     id: 14,
-    day: 12,
+    day: 14,
     month: 12,
     title: 'Morrocoy 🏝️ (Día 2)',
     desc: 'Día completo de cayos — Cayo Sombrero, Borracho, snorkeling',
@@ -241,19 +264,11 @@ export const DEFAULT_EVENTS: CalendarEvent[] = [
   },
   {
     id: 15,
-    day: 13,
+    day: 15,
     month: 12,
     title: 'Morrocoy 🏝️ (Día 3)',
     desc: 'Último baño de playa y regreso a Caracas',
     cat: 'playa',
-  },
-  {
-    id: 17,
-    day: 14,
-    month: 12,
-    title: 'Día de descanso 🛋️',
-    desc: 'Recuperarse de Morrocoy — día tranquilo',
-    cat: 'ciudad',
   },
   {
     id: 16,
@@ -480,11 +495,6 @@ export const STANDBY: StandbyItem[] = [
     title: 'Mangolocura 🥭🔍',
     desc: 'Experiencia de mangos en todas sus presentaciones — por agendar',
   },
-  {
-    id: 106,
-    title: '🪪 Cita en el SAIME — Renovación de Cédula 🔍',
-    desc: 'Actualización de cédula de identidad de Mamá — se solicitará la cita una vez que entre al país (llegada 4 Dic)',
-  },
 ];
 
 export const DAYS_OF_WEEK = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
@@ -603,7 +613,7 @@ export const MAP_PLACES: MapPlace[] = [
     status: 'approx',
     summary:
       'Sector La Mariposa, suroeste de Caracas. Punto de referencia: Fundación PiraguaCaracas.',
-    activities: ['8 de diciembre · Kayak en el embalse'],
+    activities: ['11 de diciembre · Kayak en el embalse'],
   },
   {
     id: 'monumental',
@@ -986,17 +996,18 @@ export const MAP_PLACES: MapPlace[] = [
   },
   {
     id: 'saime',
-    name: 'SAIME (Cita de Cédula)',
-    short: 'SAIME',
+    name: 'SAIME · IPSFA OF204',
+    short: 'SAIME IPSFA',
     cat: 'family',
-    zone: 'Pendientes de sede',
+    zone: 'Oeste y suroeste',
     icon: '🪪',
-    status: 'pending',
-    review: true,
+    lat: 10.4614,
+    lon: -66.9056,
+    status: 'identified',
     summary:
-      'Oficina del SAIME por elegir al solicitar la cita. Pendiente porque Mamá debe ingresar primero al país para poder pedirla.',
+      'Oficina SAIME IPSFA OF204 (Paseo Los Próceres). Estatus: Orden Agendada · Serial: RCDDDEEFBF1796661290940 · Fecha del trámite: 30/11/2026.',
     activities: [
-      'Por agendar · Actualización de cédula de identidad (después del 4 de diciembre)',
+      '8 de diciembre · Cita Renovación de Cédula de Mamá (IPSFA OF204)',
     ],
   },
 ];
@@ -1017,7 +1028,7 @@ export const ESCAPES: EscapeDestination[] = [
   {
     icon: '🏝️',
     name: 'Morrocoy · Estado Falcón',
-    text: 'Parque Nacional Morrocoy · 11, 12 y 13 de diciembre · fuera del mapa urbano.',
+    text: 'Parque Nacional Morrocoy · 13, 14 y 15 de diciembre · fuera del mapa urbano.',
   },
   {
     icon: '🏡',

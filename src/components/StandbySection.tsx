@@ -28,7 +28,7 @@ export const StandbySection: React.FC<StandbySectionProps> = ({
               Planes en revisión (pendientes de confirmación o fecha)
             </h3>
             <p className="text-[11px] text-amber-800/80">
-              La Guaira post-terremoto, juegos de los Leones, trámites y salidas por agendar
+              La Guaira post-terremoto, juegos de los Leones y salidas por agendar
             </p>
           </div>
         </div>

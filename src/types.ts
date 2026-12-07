@@ -28,6 +28,9 @@ export interface TicketInfo {
   seats?: string;
   venue?: string;
   edition?: string;
+  serial?: string;
+  statusLabel?: string;
+  requestDate?: string;
 }
 
 export interface CalendarEvent {

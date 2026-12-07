@@ -47,7 +47,9 @@ export default function App() {
         if (saved) {
           try {
             const parsed = JSON.parse(saved) as CalendarEvent[];
-            const updated = mergeDefaults(parsed);
+            const defaultIds = new Set(DEFAULT_EVENTS.map((e) => e.id));
+            const customScheduled = parsed.filter((e) => !defaultIds.has(e.id));
+            const updated = [...DEFAULT_EVENTS, ...customScheduled];
             localStorage.setItem('xmas-events', JSON.stringify(updated));
             return updated;
           } catch {
