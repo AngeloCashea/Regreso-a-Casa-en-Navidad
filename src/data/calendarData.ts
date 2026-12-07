@@ -8,7 +8,7 @@ import {
   StandbyItem,
 } from '../types';
 
-export const DATA_VERSION = 25;
+export const DATA_VERSION = 26;
 
 export const CATEGORIES: Record<CategoryKey, CategoryInfo> = {
   playa: {
@@ -247,6 +247,23 @@ export const DEFAULT_EVENTS: CalendarEvent[] = [
     cat: 'ciudad',
   },
   {
+    id: 43,
+    day: 12,
+    month: 12,
+    title: 'Béisbol ⚾ — Tiburones vs Leones',
+    desc: 'LVBP en el Estadio Monumental Simón Bolívar (La Rinconada) — ¡Entradas compradas via Redticket!',
+    cat: 'entretenimiento',
+    fixed: true,
+    ticketInfo: {
+      venue: 'Estadio Monumental',
+      showTime: '06:00 PM',
+      orderNumber: '169307',
+      holder: 'Angelo Delgado',
+      zone: 'Piso 4 Nivel 1 · Zona 2 (Z-105)',
+      row: 'Sector Caricuao',
+    },
+  },
+  {
     id: 13,
     day: 13,
     month: 12,
@@ -481,14 +498,9 @@ export const STANDBY: StandbyItem[] = [
     desc: 'Mirador con vista al Caribe — en revisión por daños del terremoto',
   },
   {
-    id: 102,
-    title: '⚾🦁🪶 Leones vs Caribes 🔍',
-    desc: 'Juego de béisbol en el Universitario — opción 1, domingo 6 de diciembre (más tranquilo)',
-  },
-  {
     id: 103,
     title: '⚾🦁⚓ Leones vs Magallanes 🔍',
-    desc: 'Clásico de béisbol en el Universitario — opción 2, martes 15 de diciembre (más intenso)',
+    desc: 'Clásico de béisbol en el Monumental — opción adicional, martes 15 de diciembre (más intenso)',
   },
   {
     id: 104,
@@ -625,12 +637,11 @@ export const MAP_PLACES: MapPlace[] = [
     lat: 10.4366,
     lon: -66.9402,
     status: 'identified',
-    review: true,
     summary:
-      'Estadio Monumental de Caracas, La Rinconada: casa de los Leones del Caracas. Mamá elige entre dos juegos.',
+      'Estadio Monumental de Caracas, La Rinconada: casa de los Leones del Caracas. Entradas compradas para LVBP: Tiburones vs Leones (Orden #169307).',
     activities: [
-      '6 de diciembre · Opción 1: Leones vs Caribes (juego más tranquilo)',
-      '15 de diciembre · Opción 2: Leones vs Magallanes, el clásico (más intenso). Podría ser parte de la celebración del cumpleaños de la abuela',
+      '12 de diciembre · Tiburones vs Leones · 06:00 PM · Piso 4 Nivel 1, Zona 2 (Z-105), Sector Caricuao',
+      '15 de diciembre · Opción en revisión: Leones vs Magallanes (el clásico)',
     ],
   },
   {

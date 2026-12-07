@@ -48,7 +48,9 @@ export default function App() {
           try {
             const parsed = JSON.parse(saved) as CalendarEvent[];
             const defaultIds = new Set(DEFAULT_EVENTS.map((e) => e.id));
-            const customScheduled = parsed.filter((e) => !defaultIds.has(e.id));
+            const customScheduled = parsed.filter(
+              (e) => !defaultIds.has(e.id) && e.id !== 102
+            );
             const updated = [...DEFAULT_EVENTS, ...customScheduled];
             localStorage.setItem('xmas-events', JSON.stringify(updated));
             return updated;
@@ -440,7 +442,7 @@ export default function App() {
                 : '• Marca cada aventura conforme la vayan viviendo en familia. El progreso se actualiza automáticamente.'}
             </p>
             <p className="leading-relaxed">
-              • ⚾🦁 <strong>Béisbol:</strong> Mamá elige entre Leones vs Caribes (domingo 6 Dic, más tranquilo) o el Clásico Leones vs Magallanes (martes 15 Dic, más intenso).
+              • ⚾🦁 <strong>Béisbol:</strong> ¡Juego confirmado de <strong>Tiburones vs Leones</strong> el sábado 12 Dic (06:00 PM) en el Estadio Monumental! También queda en revisión el clásico Leones vs Magallanes (martes 15 Dic).
             </p>
             <p className="leading-relaxed">
               • 🔍 <strong>La Guaira:</strong> Queda en revisión por las reparaciones del terremoto; puedes agendarla en cualquier fecha disponible con el botón "Agendar".
