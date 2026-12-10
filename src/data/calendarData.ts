@@ -8,7 +8,7 @@ import {
   StandbyItem,
 } from '../types';
 
-export const DATA_VERSION = 29;
+export const DATA_VERSION = 30;
 
 export const CATEGORIES: Record<CategoryKey, CategoryInfo> = {
   playa: {
@@ -272,20 +272,12 @@ export const DEFAULT_EVENTS: CalendarEvent[] = [
     },
   },
   {
-    id: 22,
+    id: 45,
     day: 13,
     month: 12,
-    title: 'El Hatillo 🏘️',
-    desc: 'Pueblo colonial con galerías, cafés y artesanía navideña',
-    cat: 'ciudad',
-  },
-  {
-    id: 36,
-    day: 13,
-    month: 12,
-    title: 'GamePub 🎲',
-    desc: 'Bar/restaurante de juegos de mesa en La Castellana — comida, tragos y diversión',
-    cat: 'entretenimiento',
+    title: 'Hacer hallacas en familia 🫔🎄',
+    desc: 'Preparar las hallacas navideñas en mi casa junto a toda la familia',
+    cat: 'celebracion',
   },
   {
     id: 40,
@@ -321,12 +313,20 @@ export const DEFAULT_EVENTS: CalendarEvent[] = [
     cat: 'montaña',
   },
   {
-    id: 12,
+    id: 22,
     day: 16,
     month: 12,
-    title: 'Teleférico — Waraira Repano 🚡',
-    desc: 'Subir al Ávila en teleférico y disfrutar la vista de toda Caracas',
-    cat: 'montaña',
+    title: 'El Hatillo 🏘️',
+    desc: 'Pueblo colonial con galerías, cafés y artesanía navideña',
+    cat: 'ciudad',
+  },
+  {
+    id: 36,
+    day: 16,
+    month: 12,
+    title: 'GamePub 🎲',
+    desc: 'Bar/restaurante de juegos de mesa en La Castellana — comida, tragos y diversión',
+    cat: 'entretenimiento',
   },
   {
     id: 8,
@@ -559,7 +559,7 @@ export const MAP_PLACES: MapPlace[] = [
     status: 'approx',
     summary:
       'Km 11 de la Carretera Panamericana (referencia: sector del IVIC, Altos de Pipe). Ubicación aproximada.',
-    activities: [],
+    activities: ['13 de diciembre · Hacer las hallacas en casa con la familia'],
   },
   {
     id: 'abuela',
@@ -797,22 +797,6 @@ export const MAP_PLACES: MapPlace[] = [
     activities: ['14 de diciembre · Actividad de día (antes del bowling)'],
   },
   {
-    id: 'teleferico',
-    name: 'Teleférico Waraira Repano',
-    short: 'Teleférico',
-    cat: 'nature',
-    zone: 'Ávila y norte',
-    icon: '🚡',
-    lat: 10.5127,
-    lon: -66.8864,
-    status: 'identified',
-    summary:
-      'Estación Maripérez, final de la avenida Principal de Maripérez.',
-    activities: [
-      '16 de diciembre · Subir al Ávila y ver Caracas desde arriba',
-    ],
-  },
-  {
     id: 'sabas',
     name: 'Sabas Nieves',
     short: 'Sabas Nieves',
@@ -850,7 +834,7 @@ export const MAP_PLACES: MapPlace[] = [
     lon: -66.8367,
     status: 'identified',
     summary: 'Avenida Miguel Otero Silva, La Castellana.',
-    activities: ['13 de diciembre · Juegos de mesa, comida y tragos'],
+    activities: ['16 de diciembre · Juegos de mesa, comida y tragos'],
   },
   {
     id: 'parqueeste',
@@ -877,7 +861,7 @@ export const MAP_PLACES: MapPlace[] = [
     status: 'identified',
     summary:
       'Pueblo colonial del municipio El Hatillo, estado Miranda. El marcador está en la plaza Bolívar.',
-    activities: ['13 de diciembre · Paseo, cafés y artesanía navideña'],
+    activities: ['16 de diciembre · Paseo, cafés y artesanía navideña'],
   },
   {
     id: 'naranjos',
