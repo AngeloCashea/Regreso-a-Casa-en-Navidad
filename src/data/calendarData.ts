@@ -8,7 +8,7 @@ import {
   StandbyItem,
 } from '../types';
 
-export const DATA_VERSION = 26;
+export const DATA_VERSION = 27;
 
 export const CATEGORIES: Record<CategoryKey, CategoryInfo> = {
   playa: {
@@ -173,9 +173,17 @@ export const DEFAULT_EVENTS: CalendarEvent[] = [
     id: 9,
     day: 11,
     month: 12,
-    title: 'Embalse La Mariposa 🛶',
-    desc: 'Kayak en el embalse — naturaleza y aventura sobre el agua',
-    cat: 'montaña',
+    title: 'El Laguito 🚣',
+    desc: 'Navegar en bote en El Laguito (Círculo Militar / Los Próceres)',
+    cat: 'entretenimiento',
+  },
+  {
+    id: 44,
+    day: 11,
+    month: 12,
+    title: 'SNÖ 🍧',
+    desc: 'SNÖ | Cepillados & Pastelería (@snovzla) — ¡Tu momento dulce del día!',
+    cat: 'gastronomia',
   },
   {
     id: 42,
@@ -297,6 +305,14 @@ export const DEFAULT_EVENTS: CalendarEvent[] = [
     fixed: true,
   },
   {
+    id: 28,
+    day: 15,
+    month: 12,
+    title: 'Colonia Tovar 🏡',
+    desc: 'Pueblo alemán en la montaña — fresas, mermeladas y clima frío',
+    cat: 'montaña',
+  },
+  {
     id: 12,
     day: 16,
     month: 12,
@@ -414,14 +430,6 @@ export const DEFAULT_EVENTS: CalendarEvent[] = [
     month: 12,
     title: 'Parque del Este 🌳',
     desc: 'Picnic, caminata y guacamayas en el pulmón verde de Caracas',
-    cat: 'sugerido',
-  },
-  {
-    id: 28,
-    day: 27,
-    month: 12,
-    title: 'Colonia Tovar 🏡',
-    desc: 'Pueblo alemán en la montaña — fresas, mermeladas y clima frío',
     cat: 'sugerido',
   },
   {
@@ -614,18 +622,18 @@ export const MAP_PLACES: MapPlace[] = [
     activities: ['5 de diciembre · Caminata en la tarde por la decoración navideña'],
   },
   {
-    id: 'mariposa',
-    name: 'Embalse La Mariposa',
-    short: 'La Mariposa',
+    id: 'laguito',
+    name: 'El Laguito (Los Próceres)',
+    short: 'El Laguito',
     cat: 'nature',
     zone: 'Oeste y suroeste',
-    icon: '🛶',
-    lat: 10.4066,
-    lon: -66.9301,
-    status: 'approx',
+    icon: '🚣',
+    lat: 10.4636,
+    lon: -66.9008,
+    status: 'identified',
     summary:
-      'Sector La Mariposa, suroeste de Caracas. Punto de referencia: Fundación PiraguaCaracas.',
-    activities: ['11 de diciembre · Kayak en el embalse'],
+      'El Laguito del Círculo Militar / Los Próceres (F37X+9M5, Caracas 1090). Alquiler de botes para navegar en la laguna.',
+    activities: ['11 de diciembre · Paseo en bote en El Laguito'],
   },
   {
     id: 'monumental',
@@ -1021,6 +1029,22 @@ export const MAP_PLACES: MapPlace[] = [
       '8 de diciembre · Cita Renovación de Cédula de Mamá (IPSFA OF204)',
     ],
   },
+  {
+    id: 'sno',
+    name: 'SNÖ · Cepillados & Pastelería',
+    short: 'SNÖ',
+    cat: 'food',
+    zone: 'Pendientes de sede',
+    icon: '🍧',
+    status: 'pending',
+    sites: [
+      { lat: 10.4953, lon: -66.867, tag: 'Chacaíto' },
+      { lat: 10.5, lon: -66.85, tag: 'Altamira' },
+    ],
+    summary:
+      'Cepillados y pastelería (@snovzla). Varias sedes en Caracas: Chacaíto (Av. del Golf), Altamira (Av. Luis Roche), La Campiña, Unicentro El Marqués y La Florida.',
+    activities: ['11 de diciembre · Cepillados en SNÖ'],
+  },
 ];
 
 export const ZONE_ORDER = [
@@ -1044,7 +1068,7 @@ export const ESCAPES: EscapeDestination[] = [
   {
     icon: '🏡',
     name: 'Colonia Tovar · Estado Aragua',
-    text: 'Pueblo de montaña · 27 de diciembre (casi descartada) · fuera del mapa urbano.',
+    text: 'Pueblo de montaña · 15 de diciembre · fuera del mapa urbano.',
   },
 ];
 

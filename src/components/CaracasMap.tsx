@@ -1276,7 +1276,7 @@ export const CaracasMap: React.FC<CaracasMapProps> = () => {
                             </p>
                           </div>
 
-                          {p.lat != null && (
+                          {(p.lat != null || (p.sites && p.sites.length > 0)) && (
                             <button
                               type="button"
                               onClick={(e) => {
@@ -1379,18 +1379,20 @@ export const CaracasMap: React.FC<CaracasMapProps> = () => {
             )}
           </div>
 
-          {selectedPlace.lat != null && subView === 'directory' && (
-            <div className="mt-3 pt-3 border-t border-stone-200 flex justify-end">
-              <button
-                type="button"
-                onClick={() => goToPlace(selectedPlace.id)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#8B1A1A] hover:bg-[#721515] text-white text-xs font-bold rounded-lg shadow-xs transition-colors"
-              >
-                <Navigation className="w-3.5 h-3.5" />
-                Ver en el mapa
-              </button>
-            </div>
-          )}
+          {(selectedPlace.lat != null ||
+            (selectedPlace.sites && selectedPlace.sites.length > 0)) &&
+            subView === 'directory' && (
+              <div className="mt-3 pt-3 border-t border-stone-200 flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => goToPlace(selectedPlace.id)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#8B1A1A] hover:bg-[#721515] text-white text-xs font-bold rounded-lg shadow-xs transition-colors"
+                >
+                  <Navigation className="w-3.5 h-3.5" />
+                  Ver en el mapa
+                </button>
+              </div>
+            )}
         </div>
       )}
 
