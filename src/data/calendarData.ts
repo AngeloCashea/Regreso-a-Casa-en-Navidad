@@ -8,7 +8,7 @@ import {
   StandbyItem,
 } from '../types';
 
-export const DATA_VERSION = 27;
+export const DATA_VERSION = 29;
 
 export const CATEGORIES: Record<CategoryKey, CategoryInfo> = {
   playa: {
@@ -178,19 +178,19 @@ export const DEFAULT_EVENTS: CalendarEvent[] = [
     cat: 'entretenimiento',
   },
   {
+    id: 42,
+    day: 11,
+    month: 12,
+    title: 'Poke Pok 🥗',
+    desc: 'Comer en Poke Pok — poke bowls frescos, ricos y personalizables',
+    cat: 'gastronomia',
+  },
+  {
     id: 44,
     day: 11,
     month: 12,
     title: 'SNÖ 🍧',
     desc: 'SNÖ | Cepillados & Pastelería (@snovzla) — ¡Tu momento dulce del día!',
-    cat: 'gastronomia',
-  },
-  {
-    id: 42,
-    day: 8,
-    month: 12,
-    title: 'Poke Pok 🥗',
-    desc: 'Comer en Poke Pok — poke bowls frescos, ricos y personalizables',
     cat: 'gastronomia',
   },
   {
@@ -272,28 +272,36 @@ export const DEFAULT_EVENTS: CalendarEvent[] = [
     },
   },
   {
-    id: 13,
+    id: 22,
     day: 13,
     month: 12,
-    title: 'Morrocoy 🏝️ (Día 1)',
-    desc: 'Viaje a Morrocoy — instalarse y primer atardecer en los cayos',
-    cat: 'playa',
+    title: 'El Hatillo 🏘️',
+    desc: 'Pueblo colonial con galerías, cafés y artesanía navideña',
+    cat: 'ciudad',
   },
   {
-    id: 14,
+    id: 36,
+    day: 13,
+    month: 12,
+    title: 'GamePub 🎲',
+    desc: 'Bar/restaurante de juegos de mesa en La Castellana — comida, tragos y diversión',
+    cat: 'entretenimiento',
+  },
+  {
+    id: 40,
     day: 14,
     month: 12,
-    title: 'Morrocoy 🏝️ (Día 2)',
-    desc: 'Día completo de cayos — Cayo Sombrero, Borracho, snorkeling',
-    cat: 'playa',
+    title: 'Castillo de Bello Monte 🏰',
+    desc: 'Actividad de día en el Castillo de Bello Monte',
+    cat: 'ciudad',
   },
   {
-    id: 15,
-    day: 15,
+    id: 5,
+    day: 14,
     month: 12,
-    title: 'Morrocoy 🏝️ (Día 3)',
-    desc: 'Último baño de playa y regreso a Caracas',
-    cat: 'playa',
+    title: 'Bowling 🎳',
+    desc: 'Noche de bolos, risas y competencia sana',
+    cat: 'entretenimiento',
   },
   {
     id: 16,
@@ -367,36 +375,28 @@ export const DEFAULT_EVENTS: CalendarEvent[] = [
     cat: 'ciudad',
   },
   {
-    id: 36,
+    id: 13,
     day: 20,
     month: 12,
-    title: 'GamePub 🎲',
-    desc: 'Bar/restaurante de juegos de mesa en La Castellana — comida, tragos y diversión',
-    cat: 'entretenimiento',
+    title: 'Morrocoy 🏝️ (Día 1)',
+    desc: 'Viaje a Morrocoy — instalarse y primer atardecer en los cayos',
+    cat: 'playa',
   },
   {
-    id: 22,
+    id: 14,
     day: 21,
     month: 12,
-    title: 'El Hatillo 🏘️',
-    desc: 'Pueblo colonial con galerías, cafés y artesanía navideña',
-    cat: 'ciudad',
+    title: 'Morrocoy 🏝️ (Día 2)',
+    desc: 'Día completo de cayos — Cayo Sombrero, Borracho, snorkeling',
+    cat: 'playa',
   },
   {
-    id: 40,
+    id: 15,
     day: 22,
     month: 12,
-    title: 'Castillo de Bello Monte 🏰',
-    desc: 'Actividad de día en el Castillo de Bello Monte',
-    cat: 'ciudad',
-  },
-  {
-    id: 5,
-    day: 22,
-    month: 12,
-    title: 'Bowling 🎳',
-    desc: 'Noche de bolos, risas y competencia sana',
-    cat: 'entretenimiento',
+    title: 'Morrocoy 🏝️ (Día 3)',
+    desc: 'Último baño de playa y regreso a Caracas',
+    cat: 'playa',
   },
   {
     id: 24,
@@ -794,7 +794,7 @@ export const MAP_PLACES: MapPlace[] = [
     status: 'approx',
     summary:
       'Podría ser el Castillo con Gárgolas (Monumento Montelíbano); falta confirmarlo. Según una reseña de Google, la visita se coordina por Instagram (@monumentomontelibano) con una donación.',
-    activities: ['22 de diciembre · Actividad de día (antes del bowling)'],
+    activities: ['14 de diciembre · Actividad de día (antes del bowling)'],
   },
   {
     id: 'teleferico',
@@ -850,7 +850,7 @@ export const MAP_PLACES: MapPlace[] = [
     lon: -66.8367,
     status: 'identified',
     summary: 'Avenida Miguel Otero Silva, La Castellana.',
-    activities: ['20 de diciembre · Juegos de mesa, comida y tragos'],
+    activities: ['13 de diciembre · Juegos de mesa, comida y tragos'],
   },
   {
     id: 'parqueeste',
@@ -877,7 +877,7 @@ export const MAP_PLACES: MapPlace[] = [
     status: 'identified',
     summary:
       'Pueblo colonial del municipio El Hatillo, estado Miranda. El marcador está en la plaza Bolívar.',
-    activities: ['21 de diciembre · Paseo, cafés y artesanía navideña'],
+    activities: ['13 de diciembre · Paseo, cafés y artesanía navideña'],
   },
   {
     id: 'naranjos',
@@ -956,7 +956,7 @@ export const MAP_PLACES: MapPlace[] = [
     icon: '🎳',
     status: 'pending',
     summary: 'Sede sin definir.',
-    activities: ['22 de diciembre · Noche de bolos'],
+    activities: ['14 de diciembre · Noche de bolos'],
   },
   {
     id: 'cine',
@@ -1011,7 +1011,7 @@ export const MAP_PLACES: MapPlace[] = [
     status: 'identified',
     summary:
       'Restaurante de poke bowls hawaianos en Las Mercedes (calle Madrid). Bowls frescos, salmón, atún y opciones saludables.',
-    activities: ['8 de diciembre · Comer en Poke Pok'],
+    activities: ['11 de diciembre · Comer en Poke Pok'],
   },
   {
     id: 'saime',
@@ -1063,7 +1063,7 @@ export const ESCAPES: EscapeDestination[] = [
   {
     icon: '🏝️',
     name: 'Morrocoy · Estado Falcón',
-    text: 'Parque Nacional Morrocoy · 13, 14 y 15 de diciembre · fuera del mapa urbano.',
+    text: 'Parque Nacional Morrocoy · 20, 21 y 22 de diciembre · fuera del mapa urbano.',
   },
   {
     icon: '🏡',
