@@ -26,7 +26,7 @@ export default function App() {
       });
       const updatedExisting = parsed.map((ev) => {
         const def = defaultById[ev.id];
-        if (def && def.ticketInfo) {
+        if (def && (def.ticketInfo || def.stayInfo)) {
           return def;
         }
         return ev;
@@ -443,7 +443,7 @@ export default function App() {
                 : '• Marca cada aventura conforme la vayan viviendo en familia. El progreso se actualiza automáticamente.'}
             </p>
             <p className="leading-relaxed">
-              • ⚾🦁 <strong>Béisbol:</strong> ¡Juego confirmado de <strong>Tiburones vs Leones</strong> el sábado 12 Dic (06:00 PM) en el Estadio Monumental! También queda en revisión el clásico Leones vs Magallanes (martes 15 Dic).
+              • ⚾🦁 <strong>Béisbol:</strong> ¡Juego confirmado de <strong>Tiburones vs Leones</strong> el sábado 12 Dic (06:00 PM) en el Estadio Monumental! En revisión: Leones vs Tiburones (mar 22 Dic · 7:00 PM en el Estadio Universitario).
             </p>
             <p className="leading-relaxed">
               • 🔍 <strong>La Guaira:</strong> Queda en revisión por las reparaciones del terremoto; puedes agendarla en cualquier fecha disponible con el botón "Agendar".

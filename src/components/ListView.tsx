@@ -1,5 +1,5 @@
 import React from 'react';
-import { Calendar, Check, Clock, Ticket } from 'lucide-react';
+import { Calendar, Check, Clock, Home, Ticket, Users } from 'lucide-react';
 import { CATEGORIES, DAYS_OF_WEEK, DEC_START_DOW } from '../data/calendarData';
 import { CalendarEvent } from '../types';
 
@@ -224,6 +224,56 @@ export const ListView: React.FC<ListViewProps> = ({
                                 )}
                               </div>
                             )}
+                          </div>
+                        )}
+                        {e.stayInfo && (
+                          <div className="mt-2 rounded-lg border border-teal-200/90 bg-teal-50/50 px-2.5 py-2 text-[11px] text-stone-700 space-y-0.5">
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-semibold text-teal-950">
+                              <span className="inline-flex items-center gap-1">
+                                <Home className="w-3 h-3 text-teal-700" />
+                                {e.stayInfo.property}
+                              </span>
+                              <span aria-hidden="true" className="text-teal-300">·</span>
+                              <span className="text-teal-900">{e.stayInfo.location}</span>
+                            </div>
+                            {e.stayInfo.details && (
+                              <div className="text-stone-700 font-medium">
+                                {e.stayInfo.details}
+                              </div>
+                            )}
+                            {(e.stayInfo.checkIn || e.stayInfo.checkOut) && (
+                              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-teal-900 tabular-nums">
+                                {e.stayInfo.checkIn && (
+                                  <span className="inline-flex items-center gap-1">
+                                    <Clock className="w-3 h-3 text-teal-700" />
+                                    Check-in: {e.stayInfo.checkIn}
+                                  </span>
+                                )}
+                                {e.stayInfo.checkIn && e.stayInfo.checkOut && (
+                                  <span aria-hidden="true" className="text-teal-300">·</span>
+                                )}
+                                {e.stayInfo.checkOut && (
+                                  <span className="inline-flex items-center gap-1">
+                                    {!e.stayInfo.checkIn && (
+                                      <Clock className="w-3 h-3 text-teal-700" />
+                                    )}
+                                    Check-out: {e.stayInfo.checkOut}
+                                  </span>
+                                )}
+                              </div>
+                            )}
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-stone-600">
+                              <span className="inline-flex items-center gap-1">
+                                <Users className="w-3 h-3 text-teal-700" />
+                                Anfitrión: {e.stayInfo.host}
+                              </span>
+                              {e.stayInfo.guests && (
+                                <>
+                                  <span aria-hidden="true" className="text-stone-300">·</span>
+                                  <span>{e.stayInfo.guests}</span>
+                                </>
+                              )}
+                            </div>
                           </div>
                         )}
                       </div>

@@ -33,6 +33,16 @@ export interface TicketInfo {
   requestDate?: string;
 }
 
+export interface StayInfo {
+  location: string;
+  property: string;
+  details: string;
+  host: string;
+  guests?: string;
+  checkIn?: string;
+  checkOut?: string;
+}
+
 export interface CalendarEvent {
   id: number;
   day: number;
@@ -42,6 +52,7 @@ export interface CalendarEvent {
   cat: CategoryKey;
   fixed?: boolean;
   ticketInfo?: TicketInfo;
+  stayInfo?: StayInfo;
 }
 
 export interface StandbyItem {

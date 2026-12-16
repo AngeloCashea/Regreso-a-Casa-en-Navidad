@@ -8,7 +8,7 @@ import {
   StandbyItem,
 } from '../types';
 
-export const DATA_VERSION = 30;
+export const DATA_VERSION = 33;
 
 export const CATEGORIES: Record<CategoryKey, CategoryInfo> = {
   playa: {
@@ -162,14 +162,6 @@ export const DEFAULT_EVENTS: CalendarEvent[] = [
     cat: 'entretenimiento',
   },
   {
-    id: 23,
-    day: 7,
-    month: 12,
-    title: 'Cinepic 🎬',
-    desc: 'Cine picnic al aire libre — películas bajo las estrellas',
-    cat: 'entretenimiento',
-  },
-  {
     id: 9,
     day: 11,
     month: 12,
@@ -218,14 +210,6 @@ export const DEFAULT_EVENTS: CalendarEvent[] = [
   },
 
   // ── Dic 10+: Planes largos ──
-  {
-    id: 11,
-    day: 10,
-    month: 12,
-    title: 'El Volcán — Trekking 🥾',
-    desc: 'Ruta de trekking exigente con vistas espectaculares',
-    cat: 'montaña',
-  },
   {
     id: 105,
     day: 10,
@@ -280,14 +264,6 @@ export const DEFAULT_EVENTS: CalendarEvent[] = [
     cat: 'celebracion',
   },
   {
-    id: 40,
-    day: 14,
-    month: 12,
-    title: 'Castillo de Bello Monte 🏰',
-    desc: 'Actividad de día en el Castillo de Bello Monte',
-    cat: 'ciudad',
-  },
-  {
     id: 5,
     day: 14,
     month: 12,
@@ -313,19 +289,11 @@ export const DEFAULT_EVENTS: CalendarEvent[] = [
     cat: 'montaña',
   },
   {
-    id: 22,
+    id: 23,
     day: 16,
     month: 12,
-    title: 'El Hatillo 🏘️',
-    desc: 'Pueblo colonial con galerías, cafés y artesanía navideña',
-    cat: 'ciudad',
-  },
-  {
-    id: 36,
-    day: 16,
-    month: 12,
-    title: 'GamePub 🎲',
-    desc: 'Bar/restaurante de juegos de mesa en La Castellana — comida, tragos y diversión',
+    title: 'Cinepic 🎬',
+    desc: 'Cine picnic al aire libre — películas bajo las estrellas',
     cat: 'entretenimiento',
   },
   {
@@ -343,12 +311,12 @@ export const DEFAULT_EVENTS: CalendarEvent[] = [
     },
   },
   {
-    id: 10,
+    id: 40,
     day: 17,
     month: 12,
-    title: 'Sabas Nieves — Trekking 🥾',
-    desc: 'Ruta de trekking clásica caraqueña por el Ávila',
-    cat: 'montaña',
+    title: 'Castillo de Bello Monte 🏰',
+    desc: 'Actividad de día en el Castillo de Bello Monte',
+    cat: 'ciudad',
   },
   {
     id: 19,
@@ -359,35 +327,44 @@ export const DEFAULT_EVENTS: CalendarEvent[] = [
     cat: 'gastronomia',
   },
   {
+    id: 20,
+    day: 18,
+    month: 12,
+    title: 'Ruta de las Luces ✨🎄',
+    desc: 'Recorrido navideño por los puntos iluminados de Caracas (Plaza Venezuela, Caracas Bella, Casco Histórico y Plaza Bolívar)',
+    cat: 'celebracion',
+  },
+  {
     id: 38,
     day: 19,
     month: 12,
     title: 'Hangang 🇰🇷',
-    desc: 'Almuerzo en el restaurante coreano — y luego paseo por el Centro',
+    desc: 'Almuerzo en el restaurante coreano',
     cat: 'gastronomia',
-  },
-  {
-    id: 20,
-    day: 19,
-    month: 12,
-    title: 'Centro de Caracas 🏛️',
-    desc: 'Paseo tranquilo por el casco central — Plaza Bolívar, Panteón, Capitolio',
-    cat: 'ciudad',
   },
   {
     id: 13,
     day: 20,
     month: 12,
-    title: 'Morrocoy 🏝️ (Día 1)',
-    desc: 'Viaje a Morrocoy — instalarse y primer atardecer en los cayos',
+    title: 'Morrocoy 🏝️ (Día 1 · Tucacas)',
+    desc: 'Llegada a Caribbean Suites en Tucacas (check-in desde 3:00 p.m.), piscina 24/7 y primer atardecer',
     cat: 'playa',
+    stayInfo: {
+      location: 'Tucacas, Morrocoy',
+      property: 'Caribbean Suites',
+      details: 'Apartamento de Lujo · Patio Privado + Piscina 24/7',
+      host: 'Gustavo',
+      guests: '6 huéspedes',
+      checkIn: 'Dom 20 dic · 3:00 p.m.',
+      checkOut: 'Mar 22 dic · 11:00 a.m.',
+    },
   },
   {
     id: 14,
     day: 21,
     month: 12,
     title: 'Morrocoy 🏝️ (Día 2)',
-    desc: 'Día completo de cayos — Cayo Sombrero, Borracho, snorkeling',
+    desc: 'Día completo de cayos — Cayo Sombrero, Borracho, snorkeling y piscina 24/7 en Caribbean Suites',
     cat: 'playa',
   },
   {
@@ -395,8 +372,15 @@ export const DEFAULT_EVENTS: CalendarEvent[] = [
     day: 22,
     month: 12,
     title: 'Morrocoy 🏝️ (Día 3)',
-    desc: 'Último baño de playa y regreso a Caracas',
+    desc: 'Check-out antes de las 11:00 a.m. en Caribbean Suites, último baño de playa y regreso a Caracas',
     cat: 'playa',
+    stayInfo: {
+      location: 'Tucacas, Morrocoy',
+      property: 'Caribbean Suites',
+      details: 'Apartamento de Lujo · Patio Privado + Piscina 24/7',
+      host: 'Gustavo',
+      checkOut: 'Mar 22 dic · Antes 11:00 a.m.',
+    },
   },
   {
     id: 24,
@@ -425,28 +409,20 @@ export const DEFAULT_EVENTS: CalendarEvent[] = [
     fixed: true,
   },
   {
-    id: 27,
+    id: 11,
     day: 26,
     month: 12,
-    title: 'Parque del Este 🌳',
-    desc: 'Picnic, caminata y guacamayas en el pulmón verde de Caracas',
-    cat: 'sugerido',
+    title: 'El Volcán — Trekking 🥾',
+    desc: 'Ruta de trekking exigente con vistas espectaculares',
+    cat: 'montaña',
   },
   {
-    id: 39,
+    id: 22,
     day: 28,
     month: 12,
-    title: 'Voleibol de playa 🏐',
-    desc: 'Cancha alquilada en Caracas — partido con los amigos antes de las cachapas',
-    cat: 'entretenimiento',
-  },
-  {
-    id: 29,
-    day: 28,
-    month: 12,
-    title: 'Cachapas 🫓',
-    desc: 'Los Pilones o El Solar del Este — cachapas con queso de mano',
-    cat: 'gastronomia',
+    title: 'El Hatillo 🏘️',
+    desc: 'Pueblo colonial con galerías, cafés y artesanía navideña',
+    cat: 'ciudad',
   },
   {
     id: 41,
@@ -506,14 +482,9 @@ export const STANDBY: StandbyItem[] = [
     desc: 'Mirador con vista al Caribe — en revisión por daños del terremoto',
   },
   {
-    id: 103,
-    title: '⚾🦁⚓ Leones vs Magallanes 🔍',
-    desc: 'Clásico de béisbol en el Monumental — opción adicional, martes 15 de diciembre (más intenso)',
-  },
-  {
-    id: 104,
-    title: 'Mangolocura 🥭🔍',
-    desc: 'Experiencia de mangos en todas sus presentaciones — por agendar',
+    id: 107,
+    title: '⚾🦁🦈 Leones vs Tiburones (Universitario) 🔍',
+    desc: 'Martes 22 de diciembre · 7:00 PM · Estadio Universitario de Caracas (UCV) · Ronda regular LVBP 2026-2027 (entradas por taquilla o boletería oficial)',
   },
 ];
 
@@ -649,23 +620,39 @@ export const MAP_PLACES: MapPlace[] = [
       'Estadio Monumental de Caracas, La Rinconada: casa de los Leones del Caracas. Entradas compradas para LVBP: Tiburones vs Leones (Orden #169307).',
     activities: [
       '12 de diciembre · Tiburones vs Leones · 06:00 PM · Piso 4 Nivel 1, Zona 2 (Z-105), Sector Caricuao',
-      '15 de diciembre · Opción en revisión: Leones vs Magallanes (el clásico)',
     ],
   },
   {
-    id: 'centro',
-    name: 'Centro de Caracas',
-    short: 'Centro',
-    cat: 'city',
+    id: 'ruta_luces',
+    name: 'Ruta de las Luces · Caracas',
+    short: 'Ruta de las Luces',
+    cat: 'celebrate',
     zone: 'Centro histórico',
-    icon: '🏛️',
+    icon: '✨',
     lat: 10.506,
     lon: -66.9146,
     status: 'approx',
     summary:
-      'Casco histórico: Plaza Bolívar y Capitolio. El marcador está en la Plaza Bolívar.',
+      'Recorrido nocturno por el alumbrado navideño de Caracas: entrada de Sabana Grande (Plaza Venezuela), Caracas Bella, Esquina de Traposos, Plaza El Venezolano, Plaza Bolívar, Plaza O\'Leary y Av. Bolívar.',
     activities: [
-      '19 de diciembre · Paseo por Plaza Bolívar, Panteón y Capitolio (después del almuerzo en Hangang)',
+      '18 de diciembre · Ruta de las Luces navideñas',
+    ],
+  },
+  {
+    id: 'universitario',
+    name: 'Estadio Universitario de Caracas (UCV)',
+    short: 'Estadio Universitario',
+    cat: 'fun',
+    zone: 'Centro histórico',
+    icon: '⚾',
+    lat: 10.4895,
+    lon: -66.884,
+    status: 'identified',
+    review: true,
+    summary:
+      'Ciudad Universitaria (UCV), Los Chaguaramos. Juego en revisión: Leones del Caracas vs Tiburones de La Guaira · Martes 22 de diciembre · 7:00 PM (ronda regular LVBP 2026-2027).',
+    activities: [
+      '22 de diciembre (en revisión) · Leones vs Tiburones · 7:00 PM',
     ],
   },
   {
@@ -710,7 +697,7 @@ export const MAP_PLACES: MapPlace[] = [
     summary: 'Entre las avenidas Andrés Bello, Vollmer y La Industria.',
     activities: [
       '7 de diciembre · Paseo y compras',
-      'Cinepic está dentro de este complejo',
+      'Cinepic está dentro de este complejo (16 de diciembre)',
     ],
   },
   {
@@ -724,7 +711,7 @@ export const MAP_PLACES: MapPlace[] = [
     lon: -66.9017,
     status: 'identified',
     summary: 'Salas de cine dentro del Sambil La Candelaria (zona gourmet).',
-    activities: ['7 de diciembre · Cine'],
+    activities: ['16 de diciembre · Cine'],
   },
   {
     id: 'wapeca',
@@ -764,23 +751,7 @@ export const MAP_PLACES: MapPlace[] = [
     status: 'approx',
     summary:
       'Restaurante coreano en el este de Caracas; Google no da la calle exacta.',
-    activities: ['19 de diciembre · Almuerzo, y luego Centro de Caracas'],
-  },
-  {
-    id: 'mangolocura',
-    name: 'Mangolocura',
-    short: 'Mangolocura',
-    cat: 'food',
-    zone: 'Chacao, Las Mercedes y Bello Monte',
-    icon: '🥭',
-    lat: 10.4955,
-    lon: -66.8554,
-    status: 'identified',
-    review: true,
-    summary: 'Calle Monseñor Juan Grilc Rezman.',
-    activities: [
-      'Por agendar · experiencia de mangos en todas sus presentaciones',
-    ],
+    activities: ['19 de diciembre · Almuerzo en el restaurante coreano'],
   },
   {
     id: 'castillo',
@@ -794,20 +765,7 @@ export const MAP_PLACES: MapPlace[] = [
     status: 'approx',
     summary:
       'Podría ser el Castillo con Gárgolas (Monumento Montelíbano); falta confirmarlo. Según una reseña de Google, la visita se coordina por Instagram (@monumentomontelibano) con una donación.',
-    activities: ['14 de diciembre · Actividad de día (antes del bowling)'],
-  },
-  {
-    id: 'sabas',
-    name: 'Sabas Nieves',
-    short: 'Sabas Nieves',
-    cat: 'nature',
-    zone: 'Ávila y norte',
-    icon: '🥾',
-    lat: 10.5166,
-    lon: -66.8579,
-    status: 'identified',
-    summary: 'Subida Sabas Nieves, entrada al Parque Nacional El Ávila.',
-    activities: ['17 de diciembre · Trekking'],
+    activities: ['17 de diciembre · Actividad de día'],
   },
   {
     id: 'galipan',
@@ -824,32 +782,6 @@ export const MAP_PLACES: MapPlace[] = [
     activities: ['9 de diciembre · Paseo por Galipán (único plan del día)'],
   },
   {
-    id: 'gamepub',
-    name: 'GamePub',
-    short: 'GamePub',
-    cat: 'fun',
-    zone: 'Este',
-    icon: '🎲',
-    lat: 10.5074,
-    lon: -66.8367,
-    status: 'identified',
-    summary: 'Avenida Miguel Otero Silva, La Castellana.',
-    activities: ['16 de diciembre · Juegos de mesa, comida y tragos'],
-  },
-  {
-    id: 'parqueeste',
-    name: 'Parque del Este',
-    short: 'Parque del Este',
-    cat: 'nature',
-    zone: 'Este',
-    icon: '🌳',
-    lat: 10.4932,
-    lon: -66.8395,
-    status: 'identified',
-    summary: 'Avenida Francisco de Miranda.',
-    activities: ['26 de diciembre · Picnic, caminata y guacamayas'],
-  },
-  {
     id: 'hatillo',
     name: 'El Hatillo',
     short: 'El Hatillo',
@@ -861,7 +793,7 @@ export const MAP_PLACES: MapPlace[] = [
     status: 'identified',
     summary:
       'Pueblo colonial del municipio El Hatillo, estado Miranda. El marcador está en la plaza Bolívar.',
-    activities: ['16 de diciembre · Paseo, cafés y artesanía navideña'],
+    activities: ['28 de diciembre · Paseo, cafés y artesanía navideña'],
   },
   {
     id: 'naranjos',
@@ -894,21 +826,6 @@ export const MAP_PLACES: MapPlace[] = [
     activities: ['7 de diciembre · Heladería'],
   },
   {
-    id: 'cachapas',
-    name: 'Cachapas · Los Pilones de Este',
-    short: 'Cachapas',
-    cat: 'food',
-    zone: 'Chacao, Las Mercedes y Bello Monte',
-    icon: '🫓',
-    lat: 10.4814,
-    lon: -66.8613,
-    status: 'identified',
-    summary: 'Los Pilones de Este, calle Nicolás Copérnico.',
-    activities: [
-      '28 de diciembre · Cachapas con queso de mano (después del voleibol)',
-    ],
-  },
-  {
     id: 'arturos',
     name: 'Arturos',
     short: 'Arturos',
@@ -929,7 +846,7 @@ export const MAP_PLACES: MapPlace[] = [
     icon: '🥾',
     status: 'pending',
     summary: 'Punto de partida sin confirmar.',
-    activities: ['10 de diciembre · Trekking'],
+    activities: ['26 de diciembre · Trekking'],
   },
   {
     id: 'bowling',
@@ -956,20 +873,6 @@ export const MAP_PLACES: MapPlace[] = [
       'Centro Comercial Líder, La California Norte (Av. Francisco de Miranda). Función de Avengers: Doomsday en Sala 8.',
     activities: [
       '17 de diciembre · Avengers: Doomsday · 11:30 A.M. · Sala 8',
-    ],
-  },
-  {
-    id: 'voleibol',
-    name: 'Voleibol de playa',
-    short: 'Voleibol',
-    cat: 'fun',
-    zone: 'Pendientes de sede',
-    icon: '🏐',
-    status: 'pending',
-    summary:
-      'Cancha alquilada en Caracas con los amigos; sede por definir.',
-    activities: [
-      '28 de diciembre · Voleibol de playa (antes de las cachapas)',
     ],
   },
   {
@@ -1046,8 +949,8 @@ export const ZONE_ORDER = [
 export const ESCAPES: EscapeDestination[] = [
   {
     icon: '🏝️',
-    name: 'Morrocoy · Estado Falcón',
-    text: 'Parque Nacional Morrocoy · 20, 21 y 22 de diciembre · fuera del mapa urbano.',
+    name: 'Morrocoy · Tucacas (Estado Falcón)',
+    text: '20 al 22 de diciembre · Caribbean Suites (Apartamento de Lujo, Patio Privado + Piscina 24/7) · Anfitrión: Gustavo · 6 huéspedes · Check-in 3:00 p.m. / Check-out 11:00 a.m.',
   },
   {
     icon: '🏡',
